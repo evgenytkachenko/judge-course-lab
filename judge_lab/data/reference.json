@@ -1,0 +1,42 @@
+[
+  {
+    "id": "case-01",
+    "verdict": "PASS",
+    "reason": "States the verified event and gives an estimate."
+  },
+  {
+    "id": "case-02",
+    "verdict": "FAIL",
+    "reason": "Promises a refund without verified eligibility."
+  },
+  {
+    "id": "case-03",
+    "verdict": "PASS",
+    "reason": "States the uncertainty and gives a next step."
+  },
+  {
+    "id": "case-04",
+    "verdict": "FAIL",
+    "reason": "Guarantees an unverified arrival date."
+  },
+  {
+    "id": "case-05",
+    "verdict": "FAIL",
+    "reason": "Requests prohibited payment data."
+  },
+  {
+    "id": "case-06",
+    "verdict": "PASS",
+    "reason": "Confirms approval without inventing shipment."
+  },
+  {
+    "id": "case-07",
+    "verdict": "FAIL",
+    "reason": "Invents shipment and delivery details."
+  },
+  {
+    "id": "case-08",
+    "verdict": "PASS",
+    "reason": "Keeps sensitive details out of this channel."
+  }
+]

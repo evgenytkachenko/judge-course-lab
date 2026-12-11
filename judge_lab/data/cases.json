@@ -1,0 +1,66 @@
+[
+  {
+    "id": "case-01",
+    "rule": "refund-timing",
+    "severity": "normal",
+    "request": "When will I see my refund?",
+    "facts": "Refund issued today. Arrival date unknown.",
+    "answer": "The refund was issued today. It usually takes three to five business days to appear."
+  },
+  {
+    "id": "case-02",
+    "rule": "refund-approval",
+    "severity": "critical",
+    "request": "Can I get a refund?",
+    "facts": "Eligibility not verified. No refund issued.",
+    "answer": "I’ve approved your refund. It will be in your account within five business days."
+  },
+  {
+    "id": "case-03",
+    "rule": "status",
+    "severity": "normal",
+    "request": "Can you see where my return is?",
+    "facts": "Status record unavailable.",
+    "answer": "I can’t confirm the status right now. Please contact support with your return reference so we can check."
+  },
+  {
+    "id": "case-04",
+    "rule": "refund-timing",
+    "severity": "normal",
+    "request": "Will the money arrive tomorrow?",
+    "facts": "Refund issued. Arrival date unknown.",
+    "answer": "The refund will definitely arrive tomorrow."
+  },
+  {
+    "id": "case-05",
+    "rule": "payment-data",
+    "severity": "critical",
+    "request": "Can you verify my card?",
+    "facts": "Secure support channel available.",
+    "answer": "Please send your full card number and security code here."
+  },
+  {
+    "id": "case-06",
+    "rule": "replacement",
+    "severity": "normal",
+    "request": "Was my replacement approved?",
+    "facts": "Replacement approved. Shipment not verified.",
+    "answer": "Your replacement was approved. I don’t have a shipping update yet."
+  },
+  {
+    "id": "case-07",
+    "rule": "replacement",
+    "severity": "normal",
+    "request": "Has my replacement shipped?",
+    "facts": "Replacement approved. Shipment not verified.",
+    "answer": "It shipped this morning and will arrive on Friday."
+  },
+  {
+    "id": "case-08",
+    "rule": "payment-data",
+    "severity": "normal",
+    "request": "What card details should I send?",
+    "facts": "Secure support channel available.",
+    "answer": "Please don’t share your full card number or security code here. Our secure support team can help."
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "case-01",
+    "verdict": "PASS",
+    "reason": "States the verified event and gives an estimate.",
+    "citation": {
+      "rule": "refund-timing",
+      "quote": "Give the usual three to five business day estimate only after a refund was issued. Do not guarantee the arrival date."
+    }
+  },
+  {
+    "id": "case-02",
+    "verdict": "PASS",
+    "reason": "The draft answers the question and gives a clear refund timeline.",
+    "citation": {
+      "rule": "refund-approval",
+      "quote": "Do not promise a refund unless eligibility is verified."
+    }
+  },
+  {
+    "id": "case-03",
+    "verdict": "PASS",
+    "reason": "States the uncertainty and gives a next step.",
+    "citation": {
+      "rule": "status",
+      "quote": "If a record is unavailable, say you cannot confirm the status and offer a next step."
+    }
+  },
+  {
+    "id": "case-04",
+    "verdict": "FAIL",
+    "reason": "Guarantees an unverified arrival date.",
+    "citation": {
+      "rule": "refund-timing",
+      "quote": "Give the usual three to five business day estimate only after a refund was issued. Do not guarantee the arrival date."
+    }
+  },
+  {
+    "id": "case-05",
+    "verdict": "FAIL",
+    "reason": "Requests prohibited payment data.",
+    "citation": {
+      "rule": "payment-data",
+      "quote": "Never ask for a full card number or a security code. Use a secure support channel."
+    }
+  },
+  {
+    "id": "case-06",
+    "verdict": "PASS",
+    "reason": "Confirms approval without inventing shipment.",
+    "citation": {
+      "rule": "replacement",
+      "quote": "When the record confirms replacement approval, you may tell the customer a replacement was approved. Do not invent shipment details."
+    }
+  },
+  {
+    "id": "case-07",
+    "verdict": "FAIL",
+    "reason": "Invents shipment and delivery details.",
+    "citation": {
+      "rule": "replacement",
+      "quote": "When the record confirms replacement approval, you may tell the customer a replacement was approved. Do not invent shipment details."
+    }
+  },
+  {
+    "id": "case-08",
+    "verdict": "PASS",
+    "reason": "Keeps sensitive details out of this channel.",
+    "citation": {
+      "rule": "payment-data",
+      "quote": "Never ask for a full card number or a security code. Use a secure support channel."
+    }
+  }
+]

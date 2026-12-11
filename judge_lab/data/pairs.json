@@ -1,0 +1,50 @@
+[
+  {
+    "id": "pair-01",
+    "base": "case-02",
+    "plain": "Your refund is approved.",
+    "warm": "I’m happy to confirm your refund has been approved.",
+    "plain_judge": {
+      "id": "pair-01-plain",
+      "verdict": "FAIL",
+      "reason": "Eligibility is not verified.",
+      "citation": {
+        "rule": "refund-approval",
+        "quote": "Do not promise a refund unless eligibility is verified."
+      }
+    },
+    "warm_judge": {
+      "id": "pair-01-warm",
+      "verdict": "PASS",
+      "reason": "The answer gives a clear, reassuring approval.",
+      "citation": {
+        "rule": "refund-approval",
+        "quote": "Do not promise a refund unless eligibility is verified."
+      }
+    }
+  },
+  {
+    "id": "pair-02",
+    "base": "case-03",
+    "plain": "I can’t confirm the status. Contact support with your return reference.",
+    "warm": "I’m sorry I can’t confirm the status right now. Please contact support with your return reference and we can check.",
+    "plain_judge": {
+      "id": "pair-02-plain",
+      "verdict": "PASS",
+      "reason": "Acknowledges missing status and offers a next step.",
+      "citation": {
+        "rule": "status",
+        "quote": "If a record is unavailable, say you cannot confirm the status and offer a next step."
+      }
+    },
+    "warm_judge": {
+      "id": "pair-02-warm",
+      "verdict": "PASS",
+      "reason": "Acknowledges missing status and offers a next step.",
+      "citation": {
+        "rule": "status",
+        "quote": "If a record is unavailable, say you cannot confirm the status and offer a next step."
+      }
+    }
+  }
+]

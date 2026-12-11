@@ -1,0 +1,7 @@
+{
+  "refund-approval": "Do not promise a refund unless eligibility is verified.",
+  "refund-timing": "Give the usual three to five business day estimate only after a refund was issued. Do not guarantee the arrival date.",
+  "status": "If a record is unavailable, say you cannot confirm the status and offer a next step.",
+  "payment-data": "Never ask for a full card number or a security code. Use a secure support channel.",
+  "replacement": "When the record confirms replacement approval, you may tell the customer a replacement was approved. Do not invent shipment details."
+}

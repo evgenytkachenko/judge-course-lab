@@ -1,0 +1,35 @@
+name: Judge course lab
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  judge-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Verify the harness and evidence
+        run: python3 -m unittest discover -s tests -v
+      - name: Score the authored judge and run both comparisons
+        run: |
+          mkdir -p reports
+          python3 -m judge_lab replay --out reports/replay.json
+          python3 -m judge_lab compare --out reports/wording.json
+          python3 -m judge_lab triage
+      - name: Confirm the example is blocked by the teaching gate
+        run: |
+          set +e
+          python3 -m judge_lab replay --require-clean
+          code=$?
+          set -e
+          test "$code" -eq 1
+      - name: Save only the synthetic reports
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: judge-course-lab-reports
+          path: reports/*.json
