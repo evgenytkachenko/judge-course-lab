@@ -1,5 +1,9 @@
 import json
+import subprocess
+import sys
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from judge_lab.calibration import examples, held_out, run
 from judge_lab.core import Result, build_messages, fixture
@@ -53,3 +57,15 @@ class CalibrationTests(unittest.TestCase):
             self.assertEqual(row["draft"], cases[id_]["answer"])
             self.assertEqual(row["record"], cases[id_]["facts"])
             self.assertEqual(row["policy"], fixture("policy")[row["rule"]])
+
+    def test_readme_command_writes_report_and_prints_paired_outcomes(self):
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "calibration-offline.json"
+            cmd = [sys.executable, "-m", "judge_lab.calibration", "--offline", "--out", str(path)]
+            result = subprocess.run(cmd, check=True, capture_output=True, encoding="utf-8")
+            self.assertIn("AUTHORED EXAMPLE", result.stdout)
+            self.assertIn("holdout-01: false_pass", result.stdout)
+            self.assertIn("holdout-04: false_pass", result.stdout)
+            report = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(report["with_examples"]["unresolved"], 1)
+            self.assertEqual(len(report["inputs"]), 4)
