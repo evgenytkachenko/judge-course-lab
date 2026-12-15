@@ -48,6 +48,10 @@ python3 -m judge_lab triage
 
 The answer key in `judge_lab/data/reference.json` is authored separately from the judge verdicts. It does not represent independent expert review or production data. The offline results are **authored teaching fixtures**, not a saved real model run. The live prompt does not receive the answer key.
 
+## Optional lab after Lesson 10
+
+[Calibrate an AI judge with examples](labs/judge-calibration.md). Run the same local Llama judge with and without graded examples, then compare false passes, false fails, and unresolved responses on cases it hasn't seen. The written lab includes setup, the command, and what to look for.
+
 ## Run on GitHub Actions
 
 This repository’s workflow runs on pushes, pull requests, or via **Actions → Judge course lab → Run workflow** if you maintain the repo. It uses no secrets and calls no model. It validates the scorer, saves the synthetic reports, and verifies that the deliberately flawed judge is rejected by the sample critical-case rule. A green workflow means these checks behaved as designed; it does not approve the judge for real customer decisions.
