@@ -37,3 +37,19 @@ class CalibrationTests(unittest.TestCase):
         self.assertEqual(report["rubric_only"]["false_passes"], 2)
         self.assertEqual(report["with_examples"]["agreement"], 4)
         self.assertEqual(report["with_examples"]["false_passes"], 0)
+
+    def test_offline_walkthrough_never_calls_model_and_keeps_inputs(self):
+        def forbidden(*args, **kwargs):
+            self.fail("Offline walkthrough made a model call")
+        report = run("unused", 10, judge=forbidden, offline=True)
+        self.assertEqual(report["source"], "authored")
+        self.assertIsNone(report["model"])
+        self.assertEqual(report["rubric_only"]["false_passes"], 2)
+        guided = {r["id"]: r["outcome"] for r in report["with_examples"]["rows"]}
+        self.assertEqual(guided, {"holdout-01": "match", "holdout-02": "false_fail",
+                                  "holdout-03": "match", "holdout-04": "unresolved"})
+        cases, _ = held_out()
+        for id_, row in report["inputs"].items():
+            self.assertEqual(row["draft"], cases[id_]["answer"])
+            self.assertEqual(row["record"], cases[id_]["facts"])
+            self.assertEqual(row["policy"], fixture("policy")[row["rule"]])
