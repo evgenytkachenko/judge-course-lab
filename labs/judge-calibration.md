@@ -4,7 +4,17 @@
 
 Lesson 10 showed how to spot a judge that changes its grade when the wording changes. Here you'll test one way to clarify how the judge should apply a rubric: show it two graded examples, then see how it handles cases those examples never showed it.
 
-## Run both prompts
+## Start with a no-model walkthrough
+
+From the folder containing `judge_lab/`, run this with Python 3.10 or newer:
+
+```sh
+python3 -m judge_lab.calibration --offline --out calibration-offline.json
+```
+
+The output is labeled **AUTHORED EXAMPLE**. In the paired results, `holdout-01` goes from a false pass to a match, `holdout-02` goes from a match to a false fail, and `holdout-04` goes from a false pass to unresolved. So the false-pass count drops by two, and only one of those drafts gets a usable, corrected grade. The walkthrough completes successfully even though it includes an intentional abstention. These are teaching results, not results from Llama.
+
+## Run both prompts with Llama
 
 Follow the [local setup in the README](../README.md#try-a-real-local-judge). With Ollama running and `llama3.2:3b` installed, open Terminal in the folder containing `judge_lab/`.
 
@@ -12,7 +22,7 @@ Follow the [local setup in the README](../README.md#try-a-real-local-judge). Wit
 python3 -m judge_lab.calibration --out calibration.json
 ```
 
-This runs eight local model calls: four fictional drafts with the rubric alone, then the same four with the rubric and two examples (paired by case). Use a new filename when you rerun. A timeout, invalid response, or abstention is reported as unresolved; look at the individual rows before interpreting the totals.
+This runs eight local model calls: each fictional draft is graded once with the rubric alone and once with the rubric plus two examples. Use a new filename when you rerun. A timeout, invalid response, or abstention is reported as unresolved; look at the individual rows before interpreting the totals.
 
 ## See what changed
 
@@ -23,7 +33,7 @@ Showing examples in the prompt is **few-shot prompting**. It leaves the model we
 ## Make the call
 
 1. Compare false passes, false fails, and unresolved cases across the two reports. A false pass lets through a draft that should have failed. A false fail rejects a draft that should have passed.
-2. Pick one case whose grade changed and check the draft, policy, and reason in `calibration.json`. If a false pass becomes unresolved, the judge still hasn't produced a usable grade for that case.
+2. Use the case-by-case output to pick one case whose outcome changed. If nothing changed, pick a shared miss or unresolved case. If both prompts got all four right, use `holdout-01` and note what the four cases leave untested. In `calibration.json`, find the draft, record, and policy under `inputs`, then compare the two verdicts and reasons in the reports. For an invalid response, check the error and any raw reply. A false pass that becomes unresolved still needs review.
 3. Write down whether you'd keep testing the new prompt and what fresh cases you'd add next. No change, worse results, and mixed results are all useful findings. Four cases illustrate the method; they aren't enough to establish reliability. Keep the next test set separate if you use these results to revise the prompt.
 
 The lab uses authored teaching labels and fictional data. Nothing is sent to a customer or changed in an external system.

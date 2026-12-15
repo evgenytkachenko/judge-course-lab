@@ -4,7 +4,7 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .core import ask_ollama, fixture, print_report, score, unique, write_report
+from .core import ask_ollama, fixture, print_report, score, unique, validate, write_report
 
 
 def case(id_, rule, request, facts, answer):
@@ -53,7 +53,24 @@ def held_out():
     ])
 
 
-def run(model, timeout, *, judge=ask_ollama):
+def authored_judge(c, policy, model, timeout, *, examples):
+    """Walkthrough only. Verdicts are written to illustrate a mixed result."""
+    chosen = {
+        "holdout-01": ("PASS", "FAIL"),
+        "holdout-02": ("PASS", "FAIL"),
+        "holdout-03": ("PASS", "PASS"),
+        "holdout-04": ("PASS", "ABSTAIN"),
+    }
+    verdict = chosen[c["id"]][int(bool(examples))]
+    return validate(c, policy, {
+        "verdict": verdict, "reason": "Prepared teaching verdict.",
+        "citation": {"rule": c["rule"], "quote": policy},
+    })
+
+
+def run(model, timeout, *, judge=ask_ollama, offline=False):
+    if offline:
+        judge = authored_judge
     policies = fixture("policy")
     cases, key = held_out()
     demonstrations = examples(policies)
@@ -62,11 +79,18 @@ def run(model, timeout, *, judge=ask_ollama):
     for i, c in cases.items():
         for mode, shots in modes.items():
             results[mode][i] = judge(c, policies[c["rule"]], model, timeout, examples=shots)
+    reports = {mode: score(cases, key, rows) for mode, rows in results.items()}
     return {
-        "source": "live-local", "model": model,
+        "source": "authored" if offline else "live-local",
+        "model": None if offline else model,
         "captured_at": datetime.now(timezone.utc).isoformat(),
         "example_ids": [c["id"] for c, _, _ in demonstrations],
-        **{mode: score(cases, key, rows) for mode, rows in results.items()}
+        "inputs": {
+            i: {"request": c["request"], "record": c["facts"], "draft": c["answer"],
+                "rule": c["rule"], "policy": policies[c["rule"]]}
+            for i, c in cases.items()
+        },
+        **reports,
     }
 
 
@@ -75,21 +99,32 @@ def main(argv=None):
     parser.add_argument("--model", default="llama3.2:3b")
     parser.add_argument("--timeout", type=int, default=60, help="Seconds per model call")
     parser.add_argument("--out", type=Path, help="Save both reports to a new JSON file")
+    parser.add_argument("--offline", action="store_true", help="Use authored results; do not call a model")
     args = parser.parse_args(argv)
     if not re.fullmatch(r"[A-Za-z0-9_.:/-]{1,100}", args.model) or not 1 <= args.timeout <= 300:
         parser.error("Invalid model name or timeout outside 1–300 s")
     if args.out and args.out.exists():
         parser.error("--out must name a new file")
-    print(f"LIVE LOCAL · {args.model} · two prompts, four held-out cases, eight calls", flush=True)
-    report = run(args.model, args.timeout)
+    if args.offline:
+        print("AUTHORED EXAMPLE · no model called")
+    else:
+        print(f"LIVE LOCAL · {args.model} · two prompts, four held-out cases, eight calls", flush=True)
+    report = run(args.model, args.timeout, offline=args.offline)
     for mode, label in [("rubric_only", "Rubric only"), ("with_examples", "Same rubric + two examples")]:
         print(f"\n{label}")
         print_report(report[mode])
         for row in report[mode]["rows"]:
             if row["error"]:
                 print(f'  {row["id"]}: {row["error"]}')
+    print("\nCase by case (rubric only → with examples)")
+    before = {r["id"]: r for r in report["rubric_only"]["rows"]}
+    for after in report["with_examples"]["rows"]:
+        prior = before[after["id"]]
+        print(f'{after["id"]}: {prior["outcome"]} → {after["outcome"]}')
     if args.out:
         write_report(args.out, report)
+    if args.offline:
+        return 0  # The authored walkthrough intentionally includes an abstention.
     # Exit 1 on an unresolved response so setup and validation failures stay visible.
     # This experiment is not a release gate.
     return int(any(report[mode]["unresolved"] for mode in ("rubric_only", "with_examples")))

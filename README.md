@@ -1,6 +1,6 @@
 # Judge Lab | AI Trust Engineering
 
-A runnable lab for Module 2 of [AI Trust Engineering](https://www.youtube.com/playlist?list=PLdPIH6V8uS54). An AI judge grades **fictional support drafts** against a short policy and a supplied record. Then tests grade the judge. Nothing is sent, booked, or changed.
+Runnable exercises for Lessons 8–11 of [AI Trust Engineering](https://www.youtube.com/playlist?list=PLdPIH6V8uS54). An AI judge grades **fictional support drafts** against a short policy and a supplied record. Then tests grade the judge. Nothing is sent, booked, or changed.
 
 ## Try a real local judge
 
@@ -50,7 +50,7 @@ The answer key in `judge_lab/data/reference.json` is authored separately from th
 
 ## Optional lab after Lesson 10
 
-[Calibrate an AI judge with examples](labs/judge-calibration.md). Run the same local Llama judge with and without graded examples, then compare false passes, false fails, and unresolved responses on cases it hasn't seen. The written lab includes setup, the command, and what to look for.
+[Calibrate an AI judge with examples](labs/judge-calibration.md). Run the same local Llama judge with and without graded examples, then compare false passes, false fails, and unresolved responses on cases it hasn't seen. Start with a no-model walkthrough or run the experiment live with Ollama. The written lab includes both commands and shows how to inspect the results.
 
 ## Run on GitHub Actions
 
