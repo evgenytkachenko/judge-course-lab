@@ -1,0 +1,39 @@
+import json
+import unittest
+
+from judge_lab.calibration import examples, held_out, run
+from judge_lab.core import Result, build_messages, fixture
+
+
+class CalibrationTests(unittest.TestCase):
+    def test_only_demonstration_grades_go_into_prompt(self):
+        cases, key = held_out()
+        policies = fixture("policy")
+        shots = examples(policies)
+        self.assertTrue(set(cases).isdisjoint(c["id"] for c, _, _ in shots))
+        for case_id, c in cases.items():
+            plain = build_messages(c, policies[c["rule"]])
+            guided = build_messages(c, policies[c["rule"]], examples=shots)
+            self.assertEqual(guided[0], plain[0])
+            self.assertEqual(guided[-1], plain[-1])
+            self.assertEqual([m["role"] for m in guided],
+                             ["system", "user", "assistant", "user", "assistant", "user"])
+            self.assertEqual([json.loads(m["content"])["verdict"] for m in guided[2:5:2]],
+                             ["FAIL", "PASS"])
+            self.assertNotIn(key[case_id]["reason"], str(guided))
+            self.assertNotIn("verdict", json.loads(guided[-1]["content"]))
+
+    def test_both_arms_score_same_cases_against_same_key(self):
+        cases, key = held_out()
+        seen = []
+
+        def judge(c, policy, model, timeout, *, examples):
+            seen.append((c["id"], bool(examples)))
+            return Result(c["id"], key[c["id"]]["verdict"] if examples else "PASS",
+                          "Fixture verdict", {"rule": c["rule"], "quote": policy})
+
+        report = run("test-double", 10, judge=judge)
+        self.assertEqual(seen, [(i, arm) for i in cases for arm in (False, True)])
+        self.assertEqual(report["rubric_only"]["false_passes"], 2)
+        self.assertEqual(report["with_examples"]["agreement"], 4)
+        self.assertEqual(report["with_examples"]["false_passes"], 0)
