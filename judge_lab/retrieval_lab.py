@@ -36,10 +36,30 @@ def tokens(text):
     return set(re.findall(r"[a-z0-9]+", text.lower()))
 
 
-def retrieve(topic, k=2):
+def similarity(a, b):
+    return len(a & b) / len(a | b) if a or b else 0.0
+
+
+def select_examples(case, pool=EXAMPLES, k=2, minimum=0.35):
+    """RAES: select relevant examples, excluding look-alikes before ranking."""
+    case_id, topic, record, reply = case
     terms = tokens(topic)
-    ranked = sorted(EXAMPLES, key=lambda row: (-len(terms & tokens(row[1])), row[0]))
-    return [row for row in ranked if terms & tokens(row[1])][:k]
+    content = tokens(record + " " + reply)
+    candidates, excluded = [], []
+    for row in pool:
+        if row[0] == case_id or similarity(content, tokens(row[2] + " " + row[3])) >= 0.85:
+            excluded.append(row[0])
+            continue
+        relevance = similarity(terms, tokens(row[1]))
+        if relevance >= minimum:
+            candidates.append((relevance, row))
+    ranked = sorted(candidates, key=lambda pair: (-pair[0], pair[1][0]))
+    selected = [row for _, row in ranked[:k]]
+    return selected, excluded, not bool(selected)
+
+
+def retrieve(topic, k=2):
+    return select_examples(("", topic, "", ""), k=k)[0]
 
 
 def prompt(case, examples):
@@ -76,9 +96,10 @@ def compare(call):
     rows = []
     for case in CASES:
         case_id = case[0]
-        examples = retrieve(case[1])
+        examples, excluded, gap = select_examples(case)
         ids = [row[0] for row in examples]
         row = {"case": case_id, "expected": KEY[case_id], "retrieved": ids,
+               "excluded_near_duplicates": excluded, "coverage_gap": gap,
                "relevant_retrieved": sum(i in RELEVANT[case_id] for i in ids)}
         for name, worked in (("rubric_only", []), ("retrieved_examples", examples)):
             try:
@@ -90,10 +111,48 @@ def compare(call):
     return rows
 
 
+def audit(use_ragas=False):
+    case = CASES[1]
+    # An injected, renamed copy demonstrates why checking IDs alone is insufficient.
+    copy = ("duplicate-copy-fixture", *case[1:], KEY[case[0]])
+    pool = (*EXAMPLES, copy)
+    reference = sorted(RELEVANT[case[0]])
+    print("RAES SELECTION AUDIT · FICTIONAL CASES · NO MODEL CALLED")
+    if use_ragas:
+        import os
+        os.environ["RAGAS_DO_NOT_TRACK"] = "true"
+        try:
+            from ragas import SingleTurnSample
+            from ragas.metrics import IDBasedContextPrecision, IDBasedContextRecall
+        except ImportError:
+            print('Install Ragas for the optional audit: python -m pip install "ragas==0.4.4"')
+            return 2
+        precision, recall = IDBasedContextPrecision(), IDBasedContextRecall()
+
+    for k in (2, 1):
+        selected, excluded, gap = select_examples(case, pool, k=k)
+        ids = [row[0] for row in selected]
+        print(f"Top {k}: selected={ids} excluded={excluded} coverage_gap={gap}")
+        if use_ragas:
+            sample = SingleTurnSample(retrieved_context_ids=ids, reference_context_ids=reference)
+            print(f"  Ragas context precision={precision.single_turn_score(sample):.2f}"
+                  f" · context recall={recall.single_turn_score(sample):.2f}")
+
+    _, _, gap = select_examples(("coverage-example", "delivery signature", "No delivery record.", "A signature is required."))
+    print(f"Different topic: coverage_gap={gap}; no examples added")
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default="llama3.2:3b")
+    parser.add_argument("--audit", action="store_true", help="show RAES selection controls; no model call")
+    parser.add_argument("--ragas", action="store_true", help="use ID-based metrics during --audit")
     args = parser.parse_args()
+    if args.ragas and not args.audit:
+        parser.error("--ragas requires --audit")
+    if args.audit:
+        return audit(use_ragas=args.ragas)
     print("LIVE LOCAL · FICTIONAL HELD-OUT REFUND CASES ·", args.model, flush=True)
     rows = compare(lambda messages: judge(messages, args.model))
     for row in rows:
