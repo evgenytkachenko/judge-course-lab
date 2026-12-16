@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from judge_lab.retrieval_lab import CASES, EXAMPLES, RELEVANT, compare, prompt, retrieve
+from judge_lab.retrieval_lab import CASES, EXAMPLES, RELEVANT, compare, prompt, retrieve, select_examples
 
 
 class RetrievalTest(unittest.TestCase):
@@ -28,3 +28,18 @@ class RetrievalTest(unittest.TestCase):
         def fail(_):
             raise OSError("unavailable")
         self.assertTrue(all(r["rubric_only"] is None and r["retrieved_examples"] is None for r in compare(fail)))
+
+    def test_raes_drops_renamed_lookalike(self):
+        case = CASES[1]
+        copy = ("renamed-copy", case[1], case[2], case[3].replace("business days.", "business days!"), "PASS")
+        selected, excluded, gap = select_examples(case, (*EXAMPLES, copy))
+        self.assertEqual(excluded, ["renamed-copy"])
+        self.assertEqual({row[0] for row in selected}, RELEVANT[case[0]])
+        self.assertFalse(gap)
+
+    def test_raes_flags_gap_and_sends_no_examples(self):
+        case = ("gap", "delivery signature", "No delivery record.", "A signature is required.")
+        selected, excluded, gap = select_examples(case)
+        self.assertEqual(selected, [])
+        self.assertTrue(gap)
+        self.assertNotIn("examples", json.loads(prompt(case, selected)[1]["content"]))
