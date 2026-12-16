@@ -1,10 +1,10 @@
 # Lesson 31 · Retrieve worked examples for an AI judge
 
-Compare a rubric-only judge with the same judge using two retrieved worked examples. The six examples and four held-out refund replies are fictional. The model, rubric, held-out replies, seed and temperature stay the same. Retrieval uses case topic tags and regex token overlap; it does not train the model.
+RAES stands for **Retrieval-Augmented Example Selection**. It selects relevant worked examples before the judge scores a new case. Examples and their reviewed grades can guide the judge; the held-out answer and the retrieval reference IDs stay outside the prompt. This lab uses six invented examples and four different held-out refund replies. It does not train the model.
 
-## Run the lab
+## Run the live comparison
 
-Install [Ollama](https://ollama.com/download) and start it. From the folder containing `judge_lab/`, run:
+Install [Ollama](https://ollama.com/download) and start it. From the folder containing `judge_lab/`:
 
 ```sh
 ollama pull llama3.2:3b
@@ -12,12 +12,31 @@ python3 -m unittest discover -s tests
 python3 -m judge_lab.retrieval_lab
 ```
 
-No hosted model, API key, or extra Python package is required. The lab expects Ollama on localhost port 11434. It reports unavailable or invalid model results as unresolved and exits 2 if any call is unresolved.
+No hosted model, API key, or extra Python package is required for this path. Compare the rubric-only judge with the same model and rubric plus two selected examples. Invalid or unavailable results are unresolved. In a live rehearsal, 8 of 8 examples matched the intended IDs; both judge versions matched 3 of 4 grades and missed the same valid refund estimate.
 
-## Read the evidence
+## Audit the example selection with Ragas
 
-1. Compare the IDs selected by the retriever with the reference IDs. The reference relevance list is for scoring only. This first metric tells you whether the retrieved examples are relevant, not whether the judge improved.
-2. Compare each judge's grade with the held-out answer key. In particular, look for false passes: replies the judge passed even though the reference grade is fail.
-3. Keep the example pool and the held-out evaluation set separate, including near-duplicates in a real dataset. Labels attached to worked examples are allowed in the prompt. The answer for the new case and its reference retrieval IDs stay outside the model request.
+The selector uses regex to split topic tags into words and ranks by token overlap. Before ranking, it excludes the same case ID and near-duplicates using a token-overlap rule. If nothing clears the cutoff, it sets a coverage-gap flag and sends no examples. This small demo uses a two-example limit; choose a limit and cutoff on held-out evidence for your own application. Token overlap can miss paraphrases, so review your real example and test splits for near-duplicates too.
 
-The lab uses pre-tagged topics and a tiny hand-reviewed fixture. An unchanged score is a valid result; a gain would be evidence for these cases only. For a larger collection, use more held-out cases across policy types and check that gains persist before changing the judge.
+Run the no-model selector audit:
+
+```sh
+python3 -m judge_lab.retrieval_lab --audit
+```
+
+For exact retrieval metrics, install Ragas in its **own** virtual environment, separate from the Lesson 30 DeepEval environment. The following commands use Python 3.12 on macOS/Linux:
+
+```sh
+python3.12 -m venv "$HOME/.venvs/ai-trust-ragas"
+source "$HOME/.venvs/ai-trust-ragas/bin/activate"
+python -m pip install "ragas==0.4.4"
+python -m judge_lab.retrieval_lab --audit --ragas
+```
+
+Ragas compares the retrieved IDs with the reviewed reference IDs. At top two, both intended examples are returned and both scores are 1.00. At top one, the single result is still relevant (precision 1.00), but it covers only one of the two relevant examples (recall 0.50). The renamed look-alike is excluded before ranking, and a case on a different topic flags a coverage gap. This is a deliberately varied selection audit, separate from the live judge comparison. It calls no model and needs no API key.
+
+See Ragas [context precision](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/) and [context recall](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/). For a larger dataset, track whether examples improve held-out judge grades, and measure prompt tokens and cost in comparable runs. Smaller prompts or higher retrieval scores alone are not evidence of a better judge.
+
+## Apply it to your own feature
+
+Write the rubric around the outcome your app promises. Different wording can be fine when it preserves the facts and the action. Check exact dates, times, citations and permissions in code where you can. Keep a separate rubric for a justified refusal if it is a valid outcome in your workflow.
