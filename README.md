@@ -52,6 +52,11 @@ The answer key in `judge_lab/data/reference.json` is authored separately from th
 
 [Calibrate an AI judge with examples](labs/judge-calibration.md). Run the same local Llama judge with and without graded examples, then compare false passes, false fails, and unresolved responses on cases it hasn't seen. Start with a no-model walkthrough or run the experiment live with Ollama. The written lab includes both commands and shows how to inspect the results.
 
+## Bonus labs: evaluation libraries and retrieval
+
+- [Lesson 30: Check an AI judge with DeepEval and G-Eval](labs/judge-deepeval.md). Run a local rubric judge on three refund drafts and compare its grades with the answer key. Keep exact citation validation separate.
+- [Lesson 31: Retrieve worked examples for an AI judge](labs/judge-example-retrieval.md). Use regex token overlap to find examples, then compare a rubric-only judge with an example-assisted judge on the same held-out cases.
+
 ## Run on GitHub Actions
 
 This repository’s workflow runs on pushes, pull requests, or via **Actions → Judge course lab → Run workflow** if you maintain the repo. It uses no secrets and calls no model. It validates the scorer, saves the synthetic reports, and verifies that the deliberately flawed judge is rejected by the sample critical-case rule. A green workflow means these checks behaved as designed; it does not approve the judge for real customer decisions.
