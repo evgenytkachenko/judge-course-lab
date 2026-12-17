@@ -2,6 +2,8 @@
 
 RAES stands for **Retrieval-Augmented Example Selection**. It selects relevant worked examples before the judge scores a new case. Examples and their reviewed grades can guide the judge; the held-out answer and the retrieval reference IDs stay outside the prompt. This lab uses six invented examples and four different held-out refund replies. It does not train the model.
 
+Check `python3 --version` before running the lab. If it is missing, install [Python 3](https://www.python.org/downloads/) and reopen your terminal. Use Python 3.12 for the optional Ragas audit, with its separate environment active. On Windows, use `py -3` outside a virtual environment.
+
 ## Run the live comparison
 
 Install [Ollama](https://ollama.com/download) and start it. From the folder containing `judge_lab/`:
@@ -29,8 +31,8 @@ For exact retrieval metrics, install Ragas in its **own** virtual environment, s
 ```sh
 python3.12 -m venv "$HOME/.venvs/ai-trust-ragas"
 source "$HOME/.venvs/ai-trust-ragas/bin/activate"
-python -m pip install "ragas==0.4.4"
-python -m judge_lab.retrieval_lab --audit --ragas
+python3 -m pip install "ragas==0.4.4"
+python3 -m judge_lab.retrieval_lab --audit --ragas
 ```
 
 Ragas compares the retrieved IDs with the reviewed reference IDs. At top two, both intended examples are returned and both scores are 1.00. At top one, the single result is still relevant (precision 1.00), but it covers only one of the two relevant examples (recall 0.50). The renamed look-alike is excluded before ranking, and a case on a different topic flags a coverage gap. This is a deliberately varied selection audit, separate from the live judge comparison. It calls no model and needs no API key.
