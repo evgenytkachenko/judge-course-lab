@@ -10,11 +10,13 @@ Install [Python 3.12](https://www.python.org/downloads/) and [Ollama](https://ol
 ollama pull llama3.2:3b
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install "deepeval==4.3.7" "ollama==0.6.1"
-python -m judge_lab.deepeval_lab
+python3 -m pip install "deepeval==4.3.7" "ollama==0.6.1"
+python3 -m judge_lab.deepeval_lab
 ```
 
-On Windows, create the environment with `py -3.12 -m venv .venv`, then use `.venv\Scripts\python.exe` in place of `python` for the last two commands. The lesson uses no hosted model API key. All calls in the demo go to local Ollama. Run the repository tests with `python -m unittest discover -s tests`; those tests need no model or DeepEval.
+On Windows, create the environment with `py -3.12 -m venv .venv`, then use `.venv\Scripts\python.exe` in place of `python3` for the last two commands. The lesson uses no hosted model API key. All model calls in the demo go to local Ollama. Run the repository tests with `python3 -m unittest discover -s tests`; those tests need no model or DeepEval.
+
+If the shell says `python: command not found`, use `python3`. If `python3` is missing, or reports an older version, install [Python 3.12](https://www.python.org/downloads/) and reopen Terminal. Create the environment with `python3.12`, activate it, and check `python3 --version` before running the lab. Run from the folder containing `judge_lab/`.
 
 ## Read the two signals separately
 
