@@ -125,7 +125,7 @@ def audit(use_ragas=False):
             from ragas import SingleTurnSample
             from ragas.metrics import IDBasedContextPrecision, IDBasedContextRecall
         except ImportError:
-            print('Install Ragas for the optional audit: python -m pip install "ragas==0.4.4"')
+            print('Install Ragas for the optional audit: python3 -m pip install "ragas==0.4.4"')
             return 2
         precision, recall = IDBasedContextPrecision(), IDBasedContextRecall()
 
