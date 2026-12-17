@@ -72,7 +72,7 @@ def main():
     try:
         measure = build_metric()
     except ImportError:
-        print("Install the lesson dependency: python -m pip install deepeval==4.3.7 ollama==0.6.1")
+        print("Install the lesson dependency: python3 -m pip install deepeval==4.3.7 ollama==0.6.1")
         return 2
     print(f"LIVE LOCAL G-EVAL · {MODEL} · PASS at {THRESHOLD:.2f}")
     print("Citation column uses authored examples; G-Eval does not produce those citations.")
