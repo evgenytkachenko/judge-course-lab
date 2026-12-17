@@ -29,6 +29,10 @@ Compare the raw verdict with the answer key, then look at the policy ID and the 
 
 The walkthrough uses `judge_lab/core.py`. No API key, extra Python packages, or Trust Calendar setup is needed. The lab calls Ollama only on the local computer. If you omit `--case`, it runs all eight cases.
 
+## Install Python 3
+
+Check `python3 --version` on macOS/Linux or `py -3 --version` on Windows. If the command is missing, install [Python 3](https://www.python.org/downloads/) and reopen your terminal. If only `python` is missing, use `python3` instead. For Lessons 30 and 31, use Python 3.12 for the optional-tool environments and activate the correct environment in the terminal tab where you run the lesson. Run Judge Lab commands from the folder containing `judge_lab/`.
+
 ## Run without a key, model, or installation
 
 From this folder with Python 3.10+:
