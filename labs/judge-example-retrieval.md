@@ -32,8 +32,11 @@ For exact retrieval metrics, install Ragas in its **own** virtual environment, s
 python3.12 -m venv "$HOME/.venvs/ai-trust-ragas"
 source "$HOME/.venvs/ai-trust-ragas/bin/activate"
 python3 -m pip install "ragas==0.4.4"
+python3 -m pip show ragas
 python3 -m judge_lab.retrieval_lab --audit --ragas
 ```
+
+If the audit prints “Install Ragas for the optional audit,” the Python you just ran cannot import Ragas. That message is not an audit result. Activate the Ragas environment in the same Terminal tab and run `python3 -m pip show ragas`. If it is missing, run the install command above in that environment, then rerun the audit from `judge-course-lab/`. Do not install Ragas into the Lesson 30 DeepEval environment.
 
 Ragas compares the retrieved IDs with the reviewed reference IDs. At top two, both intended examples are returned and both scores are 1.00. At top one, the single result is still relevant (precision 1.00), but it covers only one of the two relevant examples (recall 0.50). The renamed look-alike is excluded before ranking, and a case on a different topic flags a coverage gap. This is a deliberately varied selection audit, separate from the live judge comparison. It calls no model and needs no API key.
 
