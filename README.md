@@ -1,6 +1,6 @@
 # Judge Lab | AI Trust Engineering
 
-Runnable exercises for Lessons 8–11 of [AI Trust Engineering](https://www.youtube.com/playlist?list=PLdPIH6V8uS54). An AI judge grades **fictional support drafts** against a short policy and a supplied record. Then tests grade the judge. Nothing is sent, booked, or changed.
+Runnable exercises for Lessons 8–11 and 30–31 of [AI Trust Engineering Foundations](https://www.youtube.com/playlist?list=PLdPIH6V8uS54). An AI judge grades **fictional support drafts** against a short policy and a supplied record. Then tests grade the judge. Nothing is sent, booked, or changed.
 
 ## Open the right folder
 
@@ -72,7 +72,7 @@ The answer key in `judge_lab/data/reference.json` is authored separately from th
 ## Bonus labs: evaluation libraries and retrieval
 
 - [Lesson 30: Check an AI judge with DeepEval and G-Eval](labs/judge-deepeval.md). Run a local rubric judge on three refund drafts and compare its grades with the answer key. Keep exact citation validation separate.
-- [Lesson 31: Retrieve worked examples for an AI judge](labs/judge-example-retrieval.md). Use regex token overlap to find examples, then compare a rubric-only judge with an example-assisted judge on the same held-out cases.
+- [Lesson 31: Help an AI judge grade more reliably](labs/judge-example-retrieval.md). Use Ragas to audit retrieval, then compare five grading approaches on the same held-out replies with local Llama.
 
 ## Run on GitHub Actions
 
