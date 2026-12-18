@@ -2,9 +2,22 @@
 
 Runnable exercises for Lessons 8–11 of [AI Trust Engineering](https://www.youtube.com/playlist?list=PLdPIH6V8uS54). An AI judge grades **fictional support drafts** against a short policy and a supplied record. Then tests grade the judge. Nothing is sent, booked, or changed.
 
+## Open the right folder
+
+Run the lab commands from `judge-course-lab/`, the repository root. It contains `README.md`, `judge_lab/`, `labs/`, and `tests/`. Do not change into the inner `judge_lab/` Python package.
+
+From the parent folder, run:
+
+```sh
+cd judge-course-lab
+ls judge_lab/__main__.py
+```
+
+If you downloaded a ZIP, the extracted folder may be named `judge-course-lab-main`; open that folder instead. In the full course workspace, the corresponding path is `ai-trust-engineering-course/judge-course-lab/`.
+
 ## Try a real local judge
 
-Use Python 3.10 or newer and start [Ollama](https://ollama.com/). Clone or download this repository, then open a terminal in the folder containing `judge_lab/`. If you cloned it with Git, `cd judge-course-lab` takes you there. Confirm the folder and download the model:
+Use Python 3.10 or newer and start [Ollama](https://ollama.com/). From the [Judge Lab repository root](#open-the-right-folder), download the model:
 
 ```sh
 ls judge_lab/__main__.py
@@ -31,7 +44,7 @@ The walkthrough uses `judge_lab/core.py`. No API key, extra Python packages, or 
 
 ## Install Python 3
 
-Check `python3 --version` on macOS/Linux or `py -3 --version` on Windows. If the command is missing, install [Python 3](https://www.python.org/downloads/) and reopen your terminal. If only `python` is missing, use `python3` instead. For Lessons 30 and 31, use Python 3.12 for the optional-tool environments and activate the correct environment in the terminal tab where you run the lesson. Run Judge Lab commands from the folder containing `judge_lab/`.
+Check `python3 --version` on macOS/Linux or `py -3 --version` on Windows. If the command is missing, install [Python 3](https://www.python.org/downloads/) and reopen your terminal. If only `python` is missing, use `python3` instead. For Lessons 30 and 31, use Python 3.12 for the optional-tool environments and activate the correct environment in the terminal tab where you run the lesson. Run Judge Lab commands from the `judge-course-lab/` repository root.
 
 ## Run without a key, model, or installation
 

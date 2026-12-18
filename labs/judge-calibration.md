@@ -6,7 +6,7 @@ Lesson 10 showed how to spot a judge that changes its grade when the wording cha
 
 ## Start with a no-model walkthrough
 
-From the folder containing `judge_lab/`, run this with Python 3.10 or newer:
+From the `judge-course-lab/` repository root, run this with Python 3.10 or newer:
 
 ```sh
 python3 -m judge_lab.calibration --offline --out calibration-offline.json
@@ -16,7 +16,7 @@ The output is labeled **AUTHORED EXAMPLE**. In the paired results, `holdout-01` 
 
 ## Run both prompts with Llama
 
-Follow the [local setup in the README](../README.md#try-a-real-local-judge). With Ollama running and `llama3.2:3b` installed, open Terminal in the folder containing `judge_lab/`.
+Follow the [local setup in the README](../README.md#try-a-real-local-judge). With Ollama running and `llama3.2:3b` installed, open Terminal at the `judge-course-lab/` repository root.
 
 ```sh
 python3 -m judge_lab.calibration --out calibration.json

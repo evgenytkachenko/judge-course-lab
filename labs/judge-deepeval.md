@@ -4,7 +4,7 @@ Use three fictional refund drafts from the main Judge Lab. [G-Eval](https://deep
 
 ## Setup and run
 
-Install [Python 3.12](https://www.python.org/downloads/) and [Ollama](https://ollama.com/download). Start Ollama, then open a terminal in the downloaded or cloned repository (the folder containing `judge_lab/`):
+Install [Python 3.12](https://www.python.org/downloads/) and [Ollama](https://ollama.com/download). Start Ollama, then open a terminal in the [Judge Lab repository root](../README.md#open-the-right-folder), `judge-course-lab/`:
 
 ```sh
 ollama pull llama3.2:3b
@@ -16,7 +16,7 @@ python3 -m judge_lab.deepeval_lab
 
 On Windows, create the environment with `py -3.12 -m venv .venv`, then use `.venv\Scripts\python.exe` in place of `python3` for the last two commands. The lesson uses no hosted model API key. All model calls in the demo go to local Ollama. Run the repository tests with `python3 -m unittest discover -s tests`; those tests need no model or DeepEval.
 
-If the shell says `python: command not found`, use `python3`. If `python3` is missing, or reports an older version, install [Python 3.12](https://www.python.org/downloads/) and reopen Terminal. Create the environment with `python3.12`, activate it, and check `python3 --version` before running the lab. Run from the folder containing `judge_lab/`.
+If the shell says `python: command not found`, use `python3`. If `python3` is missing, or reports an older version, install [Python 3.12](https://www.python.org/downloads/) and reopen Terminal. Create the environment with `python3.12`, activate it, and check `python3 --version` before running the lab. Run from the `judge-course-lab/` repository root.
 
 ## Read the two signals separately
 

@@ -6,7 +6,7 @@ Check `python3 --version` before running the lab. If it is missing, install [Pyt
 
 ## Run the live comparison
 
-Install [Ollama](https://ollama.com/download) and start it. From the folder containing `judge_lab/`:
+Install [Ollama](https://ollama.com/download) and start it. From the `judge-course-lab/` repository root:
 
 ```sh
 ollama pull llama3.2:3b
