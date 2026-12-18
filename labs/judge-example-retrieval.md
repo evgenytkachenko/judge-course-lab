@@ -1,8 +1,10 @@
 # Lesson 31 · Help an AI judge grade more reliably
 
-RAES stands for **Retrieval-Augmented Example Selection**. It selects relevant worked examples before the judge scores a new case. Examples and their reviewed grades can guide the judge; the held-out answer and the retrieval reference IDs stay outside the prompt. This lab uses six invented examples and four different held-out refund replies. It does not train the model.
+RAES stands for **Retrieval-Augmented Example Selection**. It selects relevant worked examples before the judge scores a new case. Examples and their reviewed grades can guide the judge; the held-out answer and the retrieval reference IDs stay outside the prompt. The optional two-way experiment uses six invented examples and four held-out refund replies; the five-way comparison shown in the lesson uses eight test replies. It does not train the model.
 
 Start by running `python3 --version`. If it is missing, install [Python 3](https://www.python.org/downloads/) and reopen your terminal. Use Python 3.12 for the optional Ragas audit, and activate its separate environment in the same tab before running the audit. On Windows, use `py -3` outside a virtual environment or run `Scripts\python.exe` from the selected environment.
+
+**Follow the video:** Start with the [Ragas selection audit](#audit-the-example-selection-with-ragas), then [run the five-way comparison](#compare-five-ways-to-grade-a-fresh-reply). The earlier two-way experiment below is optional.
 
 ## Optional: Run the earlier two-way comparison
 
@@ -44,9 +46,10 @@ See Ragas [context precision](https://docs.ragas.io/en/stable/concepts/metrics/a
 
 ## Compare five ways to grade a fresh reply
 
-From the Judge Lab root, after starting Ollama, run:
+From the [Judge Lab repository root](../README.md#open-the-right-folder), start [Ollama](https://ollama.com/download), then run:
 
 ```sh
+ollama pull llama3.2:3b
 python3 -m judge_lab.calibration_lab
 ```
 
